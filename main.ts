@@ -466,7 +466,7 @@ function assemblePng(width, height, cand, zlibBytes) {
 // Pipeline: screen every form and filter choice by zlib level 6 (plus the
 // form's PLTE/tRNS chunk bytes), brute-force the filters of every form whose
 // screened size is within 5% of the best (brute force can flip the ranking),
-// then write the three best screened streams with zlib level 9, each under
+// then write the two best screened streams with zlib level 9, each under
 // the default and the filtered strategy, and keep the smallest PNG.
 function encodeImage(rgba, width, height) {
   const info = analyze(rgba, width, height);
@@ -495,7 +495,7 @@ function encodeImage(rgba, width, height) {
   }
   cands.sort((a, b) => a.bytes - b.bytes);
   let png = null;
-  for (const c of cands.slice(0, 3)) {
+  for (const c of cands.slice(0, 2)) {
     for (const opts of [{ level: 9 }, { level: 9, strategy: constants.Z_FILTERED }]) {
       const z = deflateSync(c.filt, opts);
       const p = assemblePng(width, height, c.form, z);
